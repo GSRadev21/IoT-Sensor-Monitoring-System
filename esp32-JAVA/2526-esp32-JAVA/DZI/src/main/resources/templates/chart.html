@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Data Visualization</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <ul>
+        <li><span class="logo">🔆 Lum Monitor</span></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/items">Items</a></li>
+        <li><a href="/items/new">Add New</a></li>
+        <li><a href="/items/chart">Charts</a></li>
+    </ul>
+</nav>
+
+<div class="chart-container">
+    <h1>📊 Data Visualization</h1>
+
+    <div class="chart-wrapper">
+        <h2>Luminosity Over Time</h2>
+        <canvas id="luminosityChart"></canvas>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    const items = /*[[${items}]]*/ [];
+
+    // Luminosity Line Chart
+    const luminosityCtx = document.getElementById('luminosityChart').getContext('2d');
+    new Chart(luminosityCtx, {
+        type: 'line',
+        data: {
+            labels: items.map(item => new Date(item.createdAt).toLocaleString()),
+            datasets: [{
+                label: 'Luminosity',
+                data: items.map(item => item.luminosity),
+                borderColor: '#667eea',
+                backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

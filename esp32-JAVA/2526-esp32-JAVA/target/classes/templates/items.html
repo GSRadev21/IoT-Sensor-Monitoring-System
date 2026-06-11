@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Items List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+</head>
+<body>
+<nav class="navbar">
+    <ul>
+        <li><span class="logo">🔆 Lum Monitor</span></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/items">Items</a></li>
+        <li><a href="/items/new">Add New</a></li>
+        <li><a href="/items/chart">Charts</a></li>
+
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>Items List</h1>
+    <a href="/items/new" class="add-button">➕ Add New Item</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Created At</th>
+            <th>Luminosity</th>
+            <th>LED Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${items}">
+            <td th:text="${item.id}"></td>
+            <td th:text="${item.createdAt}"></td>
+            <td th:text="${item.luminosity}"></td>
+            <td th:text="${item.ledStatus}"></td>
+            <td class="action-links">
+                <a th:href="@{/items/edit/{id}(id=${item.id})}">✏️ Edit</a>
+                <a th:href="@{/items/delete/{id}(id=${item.id})}"
+                   class="delete"
+                   onclick="return confirm('Are you sure?')">🗑️ Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

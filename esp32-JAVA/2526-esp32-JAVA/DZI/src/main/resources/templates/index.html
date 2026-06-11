@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Welcome - Luminosity Monitor</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<nav class="navbar">
+    <ul>
+        <li><span class="logo">🔆 Lum Monitor</span></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/items">Items</a></li>
+        <li><a href="/items/new">Add New</a></li>
+        <li><a href="/items/chart">Charts</a></li>
+
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>Welcome to Luminosity Monitor!</h1>
+    <p class="greeting">
+        Track and manage your luminosity data with ease.
+        Monitor LED status and keep everything organized in one place.
+    </p>
+    <a href="/items" class="cta-button">View All Items</a>
+
+    <div class="features">
+        <div class="feature">
+            <h3>📊 Track Data</h3>
+            <p>Monitor luminosity levels in real-time</p>
+        </div>
+        <div class="feature">
+            <h3>💡 LED Control</h3>
+            <p>Manage LED status efficiently</p>
+        </div>
+        <div class="feature">
+            <h3>⏱️ Timestamps</h3>
+            <p>Automatic time tracking for all entries</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
